@@ -460,13 +460,20 @@ def module_requirements_according_to_pyproject(
 
     Returns:
         The list of dependency strings, or ``None`` if there is no
-        ``pyproject.toml`` to read -- so that callers can fall back to another
-        source (see ``find_install_names``).
+        ``pyproject.toml`` to read, or it does not declare the dependencies (no
+        ``[project]`` table, or ``dependencies`` listed as ``dynamic``) -- so that
+        callers can fall back to another source (see ``find_install_names``).
     """
+    import tomllib
+
     path = get_pyproject_path(pkg)
     if path and os.path.isfile(path):
         with open(path, encoding="utf-8") as fp:
-            return list(dependencies_from_pyproject_content(fp.read(), extras=extras))
+            content = fp.read()
+        project = tomllib.loads(content).get("project", None)
+        if not project or "dependencies" in (project.get("dynamic", None) or ()):
+            return None  # declared elsewhere (setup.cfg, setup.py)
+        return list(dependencies_from_pyproject_content(content, extras=extras))
     return None
 
 
