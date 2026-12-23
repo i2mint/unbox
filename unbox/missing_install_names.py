@@ -530,6 +530,15 @@ def _dist_name(requirement: str) -> str:
     return m.group(1) if m else requirement.strip()
 
 
+def _normal_name(name: str) -> str:
+    """A distribution name in its normal form (PEP 503), for comparing spellings.
+
+    >>> _normal_name('Typing_Extensions'), _normal_name('SoundFile')
+    ('typing-extensions', 'soundfile')
+    """
+    return re.sub(r"[-_.]+", "-", name).lower()
+
+
 def dependency_diff(
     install_names: INSTALL_NAMES,
     import_names: IMPORT_NAMES = None,
@@ -562,8 +571,14 @@ def dependency_diff(
             imports_finder=imports_finder,
         )
     )
-    missing_install_names = install_names_needed_for_imports - install_names
-    unused_install_names = install_names - install_names_needed_for_imports
+    # Compared in their normal form ('typing_extensions' is 'typing-extensions',
+    # 'SoundFile' is 'soundfile'), reported as spelled
+    declared = {_normal_name(x) for x in install_names}
+    needed = {_normal_name(x) for x in install_names_needed_for_imports}
+    missing_install_names = {
+        x for x in install_names_needed_for_imports if _normal_name(x) not in declared
+    }
+    unused_install_names = {x for x in install_names if _normal_name(x) not in needed}
     return missing_install_names, unused_install_names
 
 
