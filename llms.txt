@@ -2,17 +2,16 @@
 
 > Finding imports in code
 
-
 ## Pages
 
 - [unbox](index.html.md): Finding imports in code
-- [API reference](api.html.md): | &#96;unbox&#96;   | Finding imports in code etc.   |
+- [API reference](api.html.md): | unbox | Finding imports in code etc. |
 - [unbox](_autosummary/unbox.html.md): Finding imports in code etc.
 - [unbox.base](_autosummary/unbox.base.html.md): Base functionality of unbox
 - [unbox.dependencies](_autosummary/unbox.dependencies.html.md): Functions to check for dependencies.
 - [unbox.missing_install_names](_autosummary/unbox.missing_install_names.html.md): Finding missing install names
 - [unbox.recipes](_autosummary/unbox.recipes.html.md): Recipes using unbox
-- [About this build](about-this-build.html.md): This documentation was built on &#42;&#42;2026-11-21 18:29 UTC&#42;&#42; from commit &lt;a href="https://github.com/i2m...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:05 UTC from commit 84711f8 on branch master, for unbox...
 
 ## Optional
 

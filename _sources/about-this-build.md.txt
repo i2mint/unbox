@@ -5,19 +5,19 @@ orphan: true
 
 # About this build
 
-This documentation was built on **2026-11-21 18:29 UTC** from commit <a href="https://github.com/i2mint/unbox/commit/8d0c2b999997ff41ba1c959f4a7808ec95f35bd2"><code>8d0c2b9</code></a> on branch <code>master</code>, for **unbox 0.1.15** (from <code>pyproject.toml</code>).
+This documentation was built on **2026-12-23 16:05 UTC** from commit <a href="https://github.com/i2mint/unbox/commit/84711f82b467dddcd379a03f56a82df504b1ac7b"><code>84711f8</code></a> on branch <code>master</code>, for **unbox 0.1.16** (from <code>pyproject.toml</code>).
 
 :::{warning}
 The documentation and the package may be misaligned:
 
-- The documented version (0.1.15) is behind the latest release on PyPI (0.1.16): `pip install unbox` gives newer code than these docs describe.
+- The documented version (0.1.16) is behind the latest release on PyPI (0.1.17): `pip install unbox` gives newer code than these docs describe.
 :::
 
 ## Source
 
 | | |
 |---|---|
-| Commit | <a href="https://github.com/i2mint/unbox/commit/8d0c2b999997ff41ba1c959f4a7808ec95f35bd2"><code>8d0c2b999997ff41ba1c959f4a7808ec95f35bd2</code></a> |
+| Commit | <a href="https://github.com/i2mint/unbox/commit/84711f82b467dddcd379a03f56a82df504b1ac7b"><code>84711f82b467dddcd379a03f56a82df504b1ac7b</code></a> |
 | Branch | <code>master</code> |
 | Tags at this commit | none |
 | Working tree | clean |
@@ -28,15 +28,15 @@ The documentation and the package may be misaligned:
 | | |
 |---|---|
 | Repository | <code>i2mint/unbox</code> |
-| Run | <a href="https://github.com/i2mint/unbox/actions/runs/44935653291">44935653291</a> |
+| Run | <a href="https://github.com/i2mint/unbox/actions/runs/51376599236">51376599236</a> |
 | Ref | <code>refs/heads/master</code> |
-| Event commit | <code>8d0c2b999997ff41ba1c959f4a7808ec95f35bd2</code> (in the history of the built commit) |
+| Event commit | <code>84711f82b467dddcd379a03f56a82df504b1ac7b</code> (in the history of the built commit) |
 
 ## Tools
 
 | | |
 |---|---|
-| epythet | 0.2.23 |
+| epythet | 0.2.28 |
 | Sphinx | 9.1.1 |
 | docutils | 0.22.4 |
 | Python | 3.12.16 |
@@ -55,14 +55,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: <a href="https://pypi.org/project/unbox/0.1.16/">0.1.16</a>, newer than the documented version (0.1.15).
+Latest release: <a href="https://pypi.org/project/unbox/0.1.17/">0.1.17</a>, newer than the documented version (0.1.16).
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/unbox && cd unbox
-git checkout 8d0c2b999997ff41ba1c959f4a7808ec95f35bd2
-pip install "epythet==0.2.23"
+git checkout 84711f82b467dddcd379a03f56a82df504b1ac7b
+pip install "epythet==0.2.28"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

@@ -105,7 +105,7 @@ Bases: [`ValueError`](https://docs.python.org/3/builtins/exceptions.html#ValueEr
 
 To raise when a module requested is probably not on the python path
 
-### unbox.missing_install_names.dependencies_from_pyproject_content(pyproject_content, , extras=False)
+### unbox.missing_install_names.dependencies_from_pyproject_content(pyproject_content, `*`, extras=False)
 
 Extract the declared dependencies from `pyproject.toml` text (PEP 621).
 
@@ -318,7 +318,7 @@ of just requiring `numpy` you may want to have `numpy >= 1.3` in your
   [`set`](https://docs.python.org/3/builtins/stdtypes.html#set)
 * **Returns:**
 
-### unbox.missing_install_names.install_names_from_pyproject_file(pkg, , extras=False)
+### unbox.missing_install_names.install_names_from_pyproject_file(pkg, `*`, extras=False)
 
 Get dependencies from a package’s `pyproject.toml`.
 
@@ -388,7 +388,7 @@ Get dependencies from setup.cfg file(s).
 ['requests', 'numpy>=1.20']
 ```
 
-### unbox.missing_install_names.module_requirements_according_to_pyproject(pkg, , extras=False)
+### unbox.missing_install_names.module_requirements_according_to_pyproject(pkg, `*`, extras=False)
 
 Get dependencies from a package’s `pyproject.toml`.
 

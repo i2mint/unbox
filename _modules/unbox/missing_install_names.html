@@ -729,139 +729,154 @@
 </span><span id="line-530">    <span class="k">return</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="n">requirement</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
 </span><span id="line-531">
 </span><span id="line-532">
+</span><span id="line-533"><span class="k">def</span><span class="w"> </span><span class="nf">_normal_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+</span><span id="line-534"><span class="w">    </span><span class="sd">"""A distribution name in its normal form (PEP 503), for comparing spellings.</span>
+</span><span id="line-535">
+</span><span id="line-536"><span class="sd">    &gt;&gt;&gt; _normal_name('Typing_Extensions'), _normal_name('SoundFile')</span>
+</span><span id="line-537"><span class="sd">    ('typing-extensions', 'soundfile')</span>
+</span><span id="line-538"><span class="sd">    """</span>
+</span><span id="line-539">    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[-_.]+"</span><span class="p">,</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+</span><span id="line-540">
+</span><span id="line-541">
 <div class="viewcode-block" id="dependency_diff">
 <a class="viewcode-back" href="../../_autosummary/unbox.missing_install_names.html#unbox.missing_install_names.dependency_diff">[docs]</a>
-</span><span id="line-533"><span class="k">def</span><span class="w"> </span><span class="nf">dependency_diff</span><span class="p">(</span>
-</span><span id="line-534">    <span class="n">install_names</span><span class="p">:</span> <span class="n">INSTALL_NAMES</span><span class="p">,</span>
-</span><span id="line-535">    <span class="n">import_names</span><span class="p">:</span> <span class="n">IMPORT_NAMES</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="line-536">    <span class="n">import_to_install_name_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="line-537">    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="line-538">    <span class="n">install_names_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_install_names</span><span class="p">,</span>
-</span><span id="line-539">    <span class="o">*</span><span class="p">,</span>
-</span><span id="line-540">    <span class="n">imports_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">imports_for</span><span class="o">.</span><span class="n">third_party</span><span class="p">,</span>
-</span><span id="line-541"><span class="p">):</span>
-</span><span id="line-542"><span class="w">    </span><span class="sd">"""Diff declared install names against the install names the imports call for.</span>
-</span><span id="line-543">
-</span><span id="line-544"><span class="sd">    See ``dependency_diff_for_pkg``, which is the same thing for a package.</span>
-</span><span id="line-545">
-</span><span id="line-546"><span class="sd">    :param imports_finder: How to extract import names from ``import_names`` when it</span>
-</span><span id="line-547"><span class="sd">        is a module/package/path. Defaults to ``imports_for.third_party``; pass</span>
-</span><span id="line-548"><span class="sd">        ``imports_for.runtime`` to leave out imports made only by the package's tests.</span>
-</span><span id="line-549"><span class="sd">    """</span>
-</span><span id="line-550">    <span class="c1"># Note: declared requirements carry PEP 508 version specifiers and markers</span>
-</span><span id="line-551">    <span class="c1"># (e.g. 'dol&gt;=0.3.49'), while the import-derived names are bare ('dol').</span>
-</span><span id="line-552">    <span class="c1"># They must be normalized to bare distribution names before being diffed,</span>
-</span><span id="line-553">    <span class="c1"># or every pinned dependency is falsely reported as missing.</span>
-</span><span id="line-554">    <span class="n">install_names</span> <span class="o">=</span> <span class="p">{</span>
-</span><span id="line-555">        <span class="n">_dist_name</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">get_install_names</span><span class="p">(</span><span class="n">install_names</span><span class="p">,</span> <span class="n">install_names_finder</span><span class="p">)</span>
-</span><span id="line-556">    <span class="p">}</span>
-</span><span id="line-557">    <span class="n">install_names_needed_for_imports</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
-</span><span id="line-558">        <span class="n">install_names_for_imports</span><span class="p">(</span>
-</span><span id="line-559">            <span class="n">import_names</span><span class="p">,</span>
-</span><span id="line-560">            <span class="n">import_to_install_name_map</span><span class="p">,</span>
-</span><span id="line-561">            <span class="n">strict</span><span class="p">,</span>
-</span><span id="line-562">            <span class="n">imports_finder</span><span class="o">=</span><span class="n">imports_finder</span><span class="p">,</span>
-</span><span id="line-563">        <span class="p">)</span>
-</span><span id="line-564">    <span class="p">)</span>
-</span><span id="line-565">    <span class="n">missing_install_names</span> <span class="o">=</span> <span class="n">install_names_needed_for_imports</span> <span class="o">-</span> <span class="n">install_names</span>
-</span><span id="line-566">    <span class="n">unused_install_names</span> <span class="o">=</span> <span class="n">install_names</span> <span class="o">-</span> <span class="n">install_names_needed_for_imports</span>
-</span><span id="line-567">    <span class="k">return</span> <span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span></div>
+</span><span id="line-542"><span class="k">def</span><span class="w"> </span><span class="nf">dependency_diff</span><span class="p">(</span>
+</span><span id="line-543">    <span class="n">install_names</span><span class="p">:</span> <span class="n">INSTALL_NAMES</span><span class="p">,</span>
+</span><span id="line-544">    <span class="n">import_names</span><span class="p">:</span> <span class="n">IMPORT_NAMES</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-545">    <span class="n">import_to_install_name_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-546">    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="line-547">    <span class="n">install_names_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_install_names</span><span class="p">,</span>
+</span><span id="line-548">    <span class="o">*</span><span class="p">,</span>
+</span><span id="line-549">    <span class="n">imports_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">imports_for</span><span class="o">.</span><span class="n">third_party</span><span class="p">,</span>
+</span><span id="line-550"><span class="p">):</span>
+</span><span id="line-551"><span class="w">    </span><span class="sd">"""Diff declared install names against the install names the imports call for.</span>
+</span><span id="line-552">
+</span><span id="line-553"><span class="sd">    See ``dependency_diff_for_pkg``, which is the same thing for a package.</span>
+</span><span id="line-554">
+</span><span id="line-555"><span class="sd">    :param imports_finder: How to extract import names from ``import_names`` when it</span>
+</span><span id="line-556"><span class="sd">        is a module/package/path. Defaults to ``imports_for.third_party``; pass</span>
+</span><span id="line-557"><span class="sd">        ``imports_for.runtime`` to leave out imports made only by the package's tests.</span>
+</span><span id="line-558"><span class="sd">    """</span>
+</span><span id="line-559">    <span class="c1"># Note: declared requirements carry PEP 508 version specifiers and markers</span>
+</span><span id="line-560">    <span class="c1"># (e.g. 'dol&gt;=0.3.49'), while the import-derived names are bare ('dol').</span>
+</span><span id="line-561">    <span class="c1"># They must be normalized to bare distribution names before being diffed,</span>
+</span><span id="line-562">    <span class="c1"># or every pinned dependency is falsely reported as missing.</span>
+</span><span id="line-563">    <span class="n">install_names</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="line-564">        <span class="n">_dist_name</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">get_install_names</span><span class="p">(</span><span class="n">install_names</span><span class="p">,</span> <span class="n">install_names_finder</span><span class="p">)</span>
+</span><span id="line-565">    <span class="p">}</span>
+</span><span id="line-566">    <span class="n">install_names_needed_for_imports</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span>
+</span><span id="line-567">        <span class="n">install_names_for_imports</span><span class="p">(</span>
+</span><span id="line-568">            <span class="n">import_names</span><span class="p">,</span>
+</span><span id="line-569">            <span class="n">import_to_install_name_map</span><span class="p">,</span>
+</span><span id="line-570">            <span class="n">strict</span><span class="p">,</span>
+</span><span id="line-571">            <span class="n">imports_finder</span><span class="o">=</span><span class="n">imports_finder</span><span class="p">,</span>
+</span><span id="line-572">        <span class="p">)</span>
+</span><span id="line-573">    <span class="p">)</span>
+</span><span id="line-574">    <span class="c1"># Compared in their normal form ('typing_extensions' is 'typing-extensions',</span>
+</span><span id="line-575">    <span class="c1"># 'SoundFile' is 'soundfile'), reported as spelled</span>
+</span><span id="line-576">    <span class="n">declared</span> <span class="o">=</span> <span class="p">{</span><span class="n">_normal_name</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">install_names</span><span class="p">}</span>
+</span><span id="line-577">    <span class="n">needed</span> <span class="o">=</span> <span class="p">{</span><span class="n">_normal_name</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">install_names_needed_for_imports</span><span class="p">}</span>
+</span><span id="line-578">    <span class="n">missing_install_names</span> <span class="o">=</span> <span class="p">{</span>
+</span><span id="line-579">        <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">install_names_needed_for_imports</span> <span class="k">if</span> <span class="n">_normal_name</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">declared</span>
+</span><span id="line-580">    <span class="p">}</span>
+</span><span id="line-581">    <span class="n">unused_install_names</span> <span class="o">=</span> <span class="p">{</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">install_names</span> <span class="k">if</span> <span class="n">_normal_name</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">needed</span><span class="p">}</span>
+</span><span id="line-582">    <span class="k">return</span> <span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span></div>
 
-</span><span id="line-568">
-</span><span id="line-569">
+</span><span id="line-583">
+</span><span id="line-584">
 <div class="viewcode-block" id="dependency_diff_for_pkg">
 <a class="viewcode-back" href="../../_autosummary/unbox.missing_install_names.html#unbox.missing_install_names.dependency_diff_for_pkg">[docs]</a>
-</span><span id="line-570"><span class="k">def</span><span class="w"> </span><span class="nf">dependency_diff_for_pkg</span><span class="p">(</span>
-</span><span id="line-571">    <span class="n">pkg</span><span class="p">,</span>
-</span><span id="line-572">    <span class="n">import_to_install_name_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="line-573">    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="line-574">    <span class="n">install_names_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_install_names</span><span class="p">,</span>
-</span><span id="line-575">    <span class="o">*</span><span class="p">,</span>
-</span><span id="line-576">    <span class="n">exclude_tests</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="line-577"><span class="p">):</span>
-</span><span id="line-578"><span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
-</span><span id="line-579"><span class="sd">    Get the imported names that are not declared to be installed those names declared</span>
-</span><span id="line-580"><span class="sd">    to be installed that are not actually imported.</span>
-</span><span id="line-581">
-</span><span id="line-582"><span class="sd">    :param pkg: An imported package or path to one.</span>
-</span><span id="line-583"><span class="sd">    :param import_to_install_name_map: The mapping between import names and install</span>
-</span><span id="line-584"><span class="sd">    names. This is because import names are not always what you need/want to install.</span>
-</span><span id="line-585">
-</span><span id="line-586"><span class="sd">    Options (you won't have to deal with most of the time):</span>
-</span><span id="line-587">
-</span><span id="line-588"><span class="sd">    :param strict: Whether you want to allow only those names that are explicitly</span>
-</span><span id="line-589"><span class="sd">    declared in ``import_to_install_name_map`` or not. (Default is False).</span>
-</span><span id="line-590"><span class="sd">    :param install_names_finder: A function that takes the package and finds the</span>
-</span><span id="line-591"><span class="sd">    declared install names (by default looks in ``pyproject.toml``, then</span>
-</span><span id="line-592"><span class="sd">    ``setup.cfg``, but you can make it look for ``requirements.txt``, or where-ever).</span>
-</span><span id="line-593"><span class="sd">    :param exclude_tests: Whether to ignore the imports made only by the package's</span>
-</span><span id="line-594"><span class="sd">    own tests (an in-package ``tests/``, ``test_*.py``, ``conftest.py``: see</span>
-</span><span id="line-595"><span class="sd">    ``unbox.DFLT_TEST_MODULE_PATTERNS``). Those imports (``pytest``, ``hypothesis``,</span>
-</span><span id="line-596"><span class="sd">    ...) are needed to *develop* the package, not to *run* it, so counting them</span>
-</span><span id="line-597"><span class="sd">    reports them as missing *install* requirements. Default is ``False``, which</span>
-</span><span id="line-598"><span class="sd">    keeps the historical (whole-source-tree) behavior.</span>
-</span><span id="line-599"><span class="sd">    :return: The {import_names - install_names} and {install_names - import_names} sets.</span>
+</span><span id="line-585"><span class="k">def</span><span class="w"> </span><span class="nf">dependency_diff_for_pkg</span><span class="p">(</span>
+</span><span id="line-586">    <span class="n">pkg</span><span class="p">,</span>
+</span><span id="line-587">    <span class="n">import_to_install_name_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-588">    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="line-589">    <span class="n">install_names_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_install_names</span><span class="p">,</span>
+</span><span id="line-590">    <span class="o">*</span><span class="p">,</span>
+</span><span id="line-591">    <span class="n">exclude_tests</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="line-592"><span class="p">):</span>
+</span><span id="line-593"><span class="w">    </span><span class="sa">r</span><span class="sd">"""</span>
+</span><span id="line-594"><span class="sd">    Get the imported names that are not declared to be installed those names declared</span>
+</span><span id="line-595"><span class="sd">    to be installed that are not actually imported.</span>
+</span><span id="line-596">
+</span><span id="line-597"><span class="sd">    :param pkg: An imported package or path to one.</span>
+</span><span id="line-598"><span class="sd">    :param import_to_install_name_map: The mapping between import names and install</span>
+</span><span id="line-599"><span class="sd">    names. This is because import names are not always what you need/want to install.</span>
 </span><span id="line-600">
-</span><span id="line-601"><span class="sd">    The typical use would be when you want to add missing dependencies in your</span>
-</span><span id="line-602"><span class="sd">    install instructions. You would then do:</span>
-</span><span id="line-603">
-</span><span id="line-604"><span class="sd">    &gt;&gt;&gt; import unbox</span>
-</span><span id="line-605"><span class="sd">    &gt;&gt;&gt; missing =  dependency_diff_for_pkg(unbox)[0]</span>
-</span><span id="line-606"><span class="sd">    &gt;&gt;&gt; print(*sorted(missing), sep='\n')</span>
-</span><span id="line-607"><span class="sd">    bs4</span>
-</span><span id="line-608"><span class="sd">    requests</span>
-</span><span id="line-609">
-</span><span id="line-610"><span class="sd">    Note: These packages were purposely omitted in the install instructions of</span>
-</span><span id="line-611"><span class="sd">    ``unbox`` because they're only needed in the internal module</span>
-</span><span id="line-612"><span class="sd">    ``_acquire_builtin_names`` that is for development purporses only.</span>
-</span><span id="line-613">
-</span><span id="line-614"><span class="sd">    """</span>
-</span><span id="line-615">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pkg</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-</span><span id="line-616">        <span class="n">pkg</span> <span class="o">=</span> <span class="nb">__import__</span><span class="p">(</span><span class="n">pkg</span><span class="p">)</span>
-</span><span id="line-617">    <span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span> <span class="o">=</span> <span class="n">dependency_diff</span><span class="p">(</span>
-</span><span id="line-618">        <span class="n">install_names</span><span class="o">=</span><span class="n">pkg</span><span class="p">,</span>
-</span><span id="line-619">        <span class="n">import_names</span><span class="o">=</span><span class="n">pkg</span><span class="p">,</span>
-</span><span id="line-620">        <span class="n">import_to_install_name_map</span><span class="o">=</span><span class="n">import_to_install_name_map</span><span class="p">,</span>
-</span><span id="line-621">        <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">,</span>
-</span><span id="line-622">        <span class="n">install_names_finder</span><span class="o">=</span><span class="n">install_names_finder</span><span class="p">,</span>
-</span><span id="line-623">        <span class="n">imports_finder</span><span class="o">=</span><span class="p">(</span>
-</span><span id="line-624">            <span class="n">imports_for</span><span class="o">.</span><span class="n">runtime</span> <span class="k">if</span> <span class="n">exclude_tests</span> <span class="k">else</span> <span class="n">imports_for</span><span class="o">.</span><span class="n">third_party</span>
-</span><span id="line-625">        <span class="p">),</span>
-</span><span id="line-626">    <span class="p">)</span>
-</span><span id="line-627">    <span class="n">missing_install_names</span> <span class="o">=</span> <span class="n">missing_install_names</span> <span class="o">-</span> <span class="p">{</span><span class="n">pkg_root_dir_name</span><span class="p">(</span><span class="n">pkg</span><span class="p">)}</span>
+</span><span id="line-601"><span class="sd">    Options (you won't have to deal with most of the time):</span>
+</span><span id="line-602">
+</span><span id="line-603"><span class="sd">    :param strict: Whether you want to allow only those names that are explicitly</span>
+</span><span id="line-604"><span class="sd">    declared in ``import_to_install_name_map`` or not. (Default is False).</span>
+</span><span id="line-605"><span class="sd">    :param install_names_finder: A function that takes the package and finds the</span>
+</span><span id="line-606"><span class="sd">    declared install names (by default looks in ``pyproject.toml``, then</span>
+</span><span id="line-607"><span class="sd">    ``setup.cfg``, but you can make it look for ``requirements.txt``, or where-ever).</span>
+</span><span id="line-608"><span class="sd">    :param exclude_tests: Whether to ignore the imports made only by the package's</span>
+</span><span id="line-609"><span class="sd">    own tests (an in-package ``tests/``, ``test_*.py``, ``conftest.py``: see</span>
+</span><span id="line-610"><span class="sd">    ``unbox.DFLT_TEST_MODULE_PATTERNS``). Those imports (``pytest``, ``hypothesis``,</span>
+</span><span id="line-611"><span class="sd">    ...) are needed to *develop* the package, not to *run* it, so counting them</span>
+</span><span id="line-612"><span class="sd">    reports them as missing *install* requirements. Default is ``False``, which</span>
+</span><span id="line-613"><span class="sd">    keeps the historical (whole-source-tree) behavior.</span>
+</span><span id="line-614"><span class="sd">    :return: The {import_names - install_names} and {install_names - import_names} sets.</span>
+</span><span id="line-615">
+</span><span id="line-616"><span class="sd">    The typical use would be when you want to add missing dependencies in your</span>
+</span><span id="line-617"><span class="sd">    install instructions. You would then do:</span>
+</span><span id="line-618">
+</span><span id="line-619"><span class="sd">    &gt;&gt;&gt; import unbox</span>
+</span><span id="line-620"><span class="sd">    &gt;&gt;&gt; missing =  dependency_diff_for_pkg(unbox)[0]</span>
+</span><span id="line-621"><span class="sd">    &gt;&gt;&gt; print(*sorted(missing), sep='\n')</span>
+</span><span id="line-622"><span class="sd">    bs4</span>
+</span><span id="line-623"><span class="sd">    requests</span>
+</span><span id="line-624">
+</span><span id="line-625"><span class="sd">    Note: These packages were purposely omitted in the install instructions of</span>
+</span><span id="line-626"><span class="sd">    ``unbox`` because they're only needed in the internal module</span>
+</span><span id="line-627"><span class="sd">    ``_acquire_builtin_names`` that is for development purporses only.</span>
 </span><span id="line-628">
-</span><span id="line-629">    <span class="n">MissingInstallNames</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"MissingInstallNames"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"missing"</span><span class="p">,</span> <span class="s2">"unused"</span><span class="p">])</span>
-</span><span id="line-630">    <span class="k">return</span> <span class="n">MissingInstallNames</span><span class="p">(</span><span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span><span class="p">)</span></div>
+</span><span id="line-629"><span class="sd">    """</span>
+</span><span id="line-630">    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">pkg</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+</span><span id="line-631">        <span class="n">pkg</span> <span class="o">=</span> <span class="nb">__import__</span><span class="p">(</span><span class="n">pkg</span><span class="p">)</span>
+</span><span id="line-632">    <span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span> <span class="o">=</span> <span class="n">dependency_diff</span><span class="p">(</span>
+</span><span id="line-633">        <span class="n">install_names</span><span class="o">=</span><span class="n">pkg</span><span class="p">,</span>
+</span><span id="line-634">        <span class="n">import_names</span><span class="o">=</span><span class="n">pkg</span><span class="p">,</span>
+</span><span id="line-635">        <span class="n">import_to_install_name_map</span><span class="o">=</span><span class="n">import_to_install_name_map</span><span class="p">,</span>
+</span><span id="line-636">        <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">,</span>
+</span><span id="line-637">        <span class="n">install_names_finder</span><span class="o">=</span><span class="n">install_names_finder</span><span class="p">,</span>
+</span><span id="line-638">        <span class="n">imports_finder</span><span class="o">=</span><span class="p">(</span>
+</span><span id="line-639">            <span class="n">imports_for</span><span class="o">.</span><span class="n">runtime</span> <span class="k">if</span> <span class="n">exclude_tests</span> <span class="k">else</span> <span class="n">imports_for</span><span class="o">.</span><span class="n">third_party</span>
+</span><span id="line-640">        <span class="p">),</span>
+</span><span id="line-641">    <span class="p">)</span>
+</span><span id="line-642">    <span class="n">missing_install_names</span> <span class="o">=</span> <span class="n">missing_install_names</span> <span class="o">-</span> <span class="p">{</span><span class="n">pkg_root_dir_name</span><span class="p">(</span><span class="n">pkg</span><span class="p">)}</span>
+</span><span id="line-643">
+</span><span id="line-644">    <span class="n">MissingInstallNames</span> <span class="o">=</span> <span class="n">namedtuple</span><span class="p">(</span><span class="s2">"MissingInstallNames"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"missing"</span><span class="p">,</span> <span class="s2">"unused"</span><span class="p">])</span>
+</span><span id="line-645">    <span class="k">return</span> <span class="n">MissingInstallNames</span><span class="p">(</span><span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span><span class="p">)</span></div>
 
-</span><span id="line-631">
-</span><span id="line-632">
+</span><span id="line-646">
+</span><span id="line-647">
 <div class="viewcode-block" id="print_missing_names">
 <a class="viewcode-back" href="../../_autosummary/unbox.missing_install_names.html#unbox.missing_install_names.print_missing_names">[docs]</a>
-</span><span id="line-633"><span class="k">def</span><span class="w"> </span><span class="nf">print_missing_names</span><span class="p">(</span>
-</span><span id="line-634">    <span class="n">pkg</span><span class="p">,</span>
-</span><span id="line-635">    <span class="n">import_to_install_name_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-</span><span id="line-636">    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="line-637">    <span class="n">install_names_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_install_names</span><span class="p">,</span>
-</span><span id="line-638">    <span class="o">*</span><span class="p">,</span>
-</span><span id="line-639">    <span class="n">exclude_tests</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
-</span><span id="line-640"><span class="p">):</span>
-</span><span id="line-641"><span class="w">    </span><span class="sd">"""</span>
-</span><span id="line-642"><span class="sd">    See ``dependency_diff_for_pkg`` for more info (including ``exclude_tests``).</span>
-</span><span id="line-643">
-</span><span id="line-644"><span class="sd">    &gt;&gt;&gt; import unbox</span>
-</span><span id="line-645"><span class="sd">    &gt;&gt;&gt; print_missing_names(unbox)</span>
-</span><span id="line-646"><span class="sd">    bs4</span>
-</span><span id="line-647"><span class="sd">    requests</span>
-</span><span id="line-648">
-</span><span id="line-649"><span class="sd">    """</span>
-</span><span id="line-650">    <span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span> <span class="o">=</span> <span class="n">dependency_diff_for_pkg</span><span class="p">(</span>
-</span><span id="line-651">        <span class="n">pkg</span><span class="o">=</span><span class="n">pkg</span><span class="p">,</span>
-</span><span id="line-652">        <span class="n">import_to_install_name_map</span><span class="o">=</span><span class="n">import_to_install_name_map</span><span class="p">,</span>
-</span><span id="line-653">        <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">,</span>
-</span><span id="line-654">        <span class="n">install_names_finder</span><span class="o">=</span><span class="n">install_names_finder</span><span class="p">,</span>
-</span><span id="line-655">        <span class="n">exclude_tests</span><span class="o">=</span><span class="n">exclude_tests</span><span class="p">,</span>
-</span><span id="line-656">    <span class="p">)</span>
-</span><span id="line-657">    <span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing_install_names</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span></div>
+</span><span id="line-648"><span class="k">def</span><span class="w"> </span><span class="nf">print_missing_names</span><span class="p">(</span>
+</span><span id="line-649">    <span class="n">pkg</span><span class="p">,</span>
+</span><span id="line-650">    <span class="n">import_to_install_name_map</span><span class="p">:</span> <span class="nb">dict</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+</span><span id="line-651">    <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="line-652">    <span class="n">install_names_finder</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">ROOT</span><span class="p">],</span> <span class="n">NAMES</span><span class="p">]</span> <span class="o">=</span> <span class="n">find_install_names</span><span class="p">,</span>
+</span><span id="line-653">    <span class="o">*</span><span class="p">,</span>
+</span><span id="line-654">    <span class="n">exclude_tests</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+</span><span id="line-655"><span class="p">):</span>
+</span><span id="line-656"><span class="w">    </span><span class="sd">"""</span>
+</span><span id="line-657"><span class="sd">    See ``dependency_diff_for_pkg`` for more info (including ``exclude_tests``).</span>
+</span><span id="line-658">
+</span><span id="line-659"><span class="sd">    &gt;&gt;&gt; import unbox</span>
+</span><span id="line-660"><span class="sd">    &gt;&gt;&gt; print_missing_names(unbox)</span>
+</span><span id="line-661"><span class="sd">    bs4</span>
+</span><span id="line-662"><span class="sd">    requests</span>
+</span><span id="line-663">
+</span><span id="line-664"><span class="sd">    """</span>
+</span><span id="line-665">    <span class="n">missing_install_names</span><span class="p">,</span> <span class="n">unused_install_names</span> <span class="o">=</span> <span class="n">dependency_diff_for_pkg</span><span class="p">(</span>
+</span><span id="line-666">        <span class="n">pkg</span><span class="o">=</span><span class="n">pkg</span><span class="p">,</span>
+</span><span id="line-667">        <span class="n">import_to_install_name_map</span><span class="o">=</span><span class="n">import_to_install_name_map</span><span class="p">,</span>
+</span><span id="line-668">        <span class="n">strict</span><span class="o">=</span><span class="n">strict</span><span class="p">,</span>
+</span><span id="line-669">        <span class="n">install_names_finder</span><span class="o">=</span><span class="n">install_names_finder</span><span class="p">,</span>
+</span><span id="line-670">        <span class="n">exclude_tests</span><span class="o">=</span><span class="n">exclude_tests</span><span class="p">,</span>
+</span><span id="line-671">    <span class="p">)</span>
+</span><span id="line-672">    <span class="nb">print</span><span class="p">(</span><span class="o">*</span><span class="nb">sorted</span><span class="p">(</span><span class="n">missing_install_names</span><span class="p">),</span> <span class="n">sep</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span></div>
 
 </span></code></pre></div>
     </div></div>
@@ -876,7 +891,7 @@
 </footer>
     </div>
     
-    <script src="../../_static/documentation_options.js?v=e2f3408e"></script>
+    <script src="../../_static/documentation_options.js?v=d50bcae4"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>

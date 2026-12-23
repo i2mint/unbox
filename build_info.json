@@ -1,36 +1,36 @@
 {
   "schema_version": 1,
-  "built_at": "2026-11-21T18:29:08Z",
+  "built_at": "2026-12-23T16:05:34Z",
   "package": {
     "name": "unbox",
-    "version": "0.1.15",
+    "version": "0.1.16",
     "display_name": "unbox",
     "source": "pyproject.toml"
   },
   "git": {
     "available": true,
-    "commit": "8d0c2b999997ff41ba1c959f4a7808ec95f35bd2",
-    "short_commit": "8d0c2b9",
+    "commit": "84711f82b467dddcd379a03f56a82df504b1ac7b",
+    "short_commit": "84711f8",
     "branch": "master",
     "tags": [],
     "dirty": false,
     "remote_url": "https://github.com/i2mint/unbox",
-    "commit_url": "https://github.com/i2mint/unbox/commit/8d0c2b999997ff41ba1c959f4a7808ec95f35bd2",
+    "commit_url": "https://github.com/i2mint/unbox/commit/84711f82b467dddcd379a03f56a82df504b1ac7b",
     "error": null
   },
   "ci": {
     "provider": "github",
     "repository": "i2mint/unbox",
-    "sha": "8d0c2b999997ff41ba1c959f4a7808ec95f35bd2",
+    "sha": "84711f82b467dddcd379a03f56a82df504b1ac7b",
     "sha_in_history": true,
     "ref": "refs/heads/master",
     "ref_name": "master",
-    "run_id": "44935653291",
-    "run_url": "https://github.com/i2mint/unbox/actions/runs/44935653291",
+    "run_id": "51376599236",
+    "run_url": "https://github.com/i2mint/unbox/actions/runs/51376599236",
     "server_url": "https://github.com"
   },
   "tools": {
-    "epythet": "0.2.23",
+    "epythet": "0.2.28",
     "sphinx": "9.1.1",
     "docutils": "0.22.4",
     "python": "3.12.16"
@@ -60,16 +60,16 @@
   },
   "pypi": {
     "checked": true,
-    "latest": "0.1.16",
+    "latest": "0.1.17",
     "relation": "behind",
     "error": null
   },
-  "reproduce": "git clone https://github.com/i2mint/unbox && cd unbox\ngit checkout 8d0c2b999997ff41ba1c959f4a7808ec95f35bd2\npip install \"epythet==0.2.23\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
+  "reproduce": "git clone https://github.com/i2mint/unbox && cd unbox\ngit checkout 84711f82b467dddcd379a03f56a82df504b1ac7b\npip install \"epythet==0.2.28\"\nepythet quickstart . --ignore tests/ scrap/ examples/",
   "warnings": [],
   "alignment": {
     "aligned": false,
     "notes": [
-      "The documented version (0.1.15) is behind the latest release on PyPI (0.1.16): `pip install unbox` gives newer code than these docs describe."
+      "The documented version (0.1.16) is behind the latest release on PyPI (0.1.17): `pip install unbox` gives newer code than these docs describe."
     ]
   }
 }
