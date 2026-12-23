@@ -528,8 +528,9 @@ module/package/path rather than an iterable of names. Defaults to
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The list of dependency strings, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there is no
-<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> to read – so that callers can fall back to another
-source (see <code class="docutils literal notranslate"><span class="pre">find_install_names</span></code>).</p>
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> to read, or it does not declare the dependencies (no
+<code class="docutils literal notranslate"><span class="pre">[project]</span></code> table, or <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> listed as <code class="docutils literal notranslate"><span class="pre">dynamic</span></code>) – so that
+callers can fall back to another source (see <code class="docutils literal notranslate"><span class="pre">find_install_names</span></code>).</p>
 </dd>
 </dl>
 </dd></dl>
@@ -613,8 +614,9 @@ source (see <code class="docutils literal notranslate"><span class="pre">find_in
 </dd>
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The list of dependency strings, or <code class="docutils literal notranslate"><span class="pre">None</span></code> if there is no
-<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> to read – so that callers can fall back to another
-source (see <code class="docutils literal notranslate"><span class="pre">find_install_names</span></code>).</p>
+<code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> to read, or it does not declare the dependencies (no
+<code class="docutils literal notranslate"><span class="pre">[project]</span></code> table, or <code class="docutils literal notranslate"><span class="pre">dependencies</span></code> listed as <code class="docutils literal notranslate"><span class="pre">dynamic</span></code>) – so that
+callers can fall back to another source (see <code class="docutils literal notranslate"><span class="pre">find_install_names</span></code>).</p>
 </dd>
 </dl>
 </dd></dl>
@@ -697,7 +699,7 @@ source (see <code class="docutils literal notranslate"><span class="pre">find_in
 </div>
 </footer>
 </div>
-<script src="../_static/documentation_options.js?v=d50bcae4"></script>
+<script src="../_static/documentation_options.js?v=71734efd"></script>
 <script src="../_static/doctools.js?v=fd6eb6e6"></script>
 <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
 <script src="../_static/clipboard.min.js?v=a7894cd8"></script>

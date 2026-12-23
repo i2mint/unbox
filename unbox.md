@@ -1,4 +1,4 @@
-> built 2026-12-23 16:05 UTC from 84711f8 (master) · unbox 0.1.16. Details: build_info.json
+> built 2026-12-23 16:38 UTC from 7d0c523 (master) · unbox 0.1.17. Details: build_info.json
 
 # index.html.md
 
@@ -762,8 +762,9 @@ Get dependencies from a package’s `pyproject.toml`.
   [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 * **Returns:**
   The list of dependency strings, or `None` if there is no
-  `pyproject.toml` to read – so that callers can fall back to another
-  source (see `find_install_names`).
+  `pyproject.toml` to read, or it does not declare the dependencies (no
+  `[project]` table, or `dependencies` listed as `dynamic`) – so that
+  callers can fall back to another source (see `find_install_names`).
 
 ### unbox.missing_install_names.install_names_from_setup_cfg_file(pkg)
 
@@ -832,8 +833,9 @@ Get dependencies from a package’s `pyproject.toml`.
   [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 * **Returns:**
   The list of dependency strings, or `None` if there is no
-  `pyproject.toml` to read – so that callers can fall back to another
-  source (see `find_install_names`).
+  `pyproject.toml` to read, or it does not declare the dependencies (no
+  `[project]` table, or `dependencies` listed as `dynamic`) – so that
+  callers can fall back to another source (see `find_install_names`).
 
 ### unbox.missing_install_names.module_requirements_according_to_setupcfg(pkg)
 
@@ -999,18 +1001,16 @@ Generator of builtin names that don’t have a signature
 
 # About this build
 
-This documentation was built on **2026-12-23 16:05 UTC** from commit 84711f8 on branch master, for **unbox 0.1.16** (from pyproject.toml).
+This documentation was built on **2026-12-23 16:38 UTC** from commit 7d0c523 on branch master, for **unbox 0.1.17** (from pyproject.toml).
 
-#### WARNING
-The documentation and the package may be misaligned:
-
-- The documented version (0.1.16) is behind the latest release on PyPI (0.1.17): `pip install unbox` gives newer code than these docs describe.
+#### NOTE
+Nothing suggests a mismatch: the tree was clean at the commit above, and the documented version is the one on PyPI.
 
 ## Source
 
 |                     |                                          |
 |---------------------|------------------------------------------|
-| Commit              | 84711f82b467dddcd379a03f56a82df504b1ac7b |
+| Commit              | 7d0c5231a97898081c9d338fd06dfde6192fd6a3 |
 | Branch              | master                                   |
 | Tags at this commit | none                                     |
 | Working tree        | clean                                    |
@@ -1021,15 +1021,15 @@ The documentation and the package may be misaligned:
 |              |                                                                               |
 |--------------|-------------------------------------------------------------------------------|
 | Repository   | i2mint/unbox                                                                  |
-| Run          | 51376599236                                                                   |
+| Run          | 51383738231                                                                   |
 | Ref          | refs/heads/master                                                             |
-| Event commit | 84711f82b467dddcd379a03f56a82df504b1ac7b (in the history of the built commit) |
+| Event commit | 7d0c5231a97898081c9d338fd06dfde6192fd6a3 (in the history of the built commit) |
 
 ## Tools
 
 |          |         |
 |----------|---------|
-| epythet  | 0.2.28  |
+| epythet  | 0.2.29  |
 | Sphinx   | 9.1.1   |
 | docutils | 0.22.4  |
 | Python   | 3.12.16 |
@@ -1048,14 +1048,14 @@ The documentation and the package may be misaligned:
 
 ## Package on PyPI
 
-Latest release: 0.1.17, newer than the documented version (0.1.16).
+Latest release: 0.1.17, the same as the documented version.
 
 ## Reproduce
 
 ```bash
 git clone https://github.com/i2mint/unbox && cd unbox
-git checkout 84711f82b467dddcd379a03f56a82df504b1ac7b
-pip install "epythet==0.2.28"
+git checkout 7d0c5231a97898081c9d338fd06dfde6192fd6a3
+pip install "epythet==0.2.29"
 epythet quickstart . --ignore tests/ scrap/ examples/
 ```
 

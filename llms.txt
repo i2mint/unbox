@@ -11,7 +11,7 @@
 - [unbox.dependencies](_autosummary/unbox.dependencies.html.md): Functions to check for dependencies.
 - [unbox.missing_install_names](_autosummary/unbox.missing_install_names.html.md): Finding missing install names
 - [unbox.recipes](_autosummary/unbox.recipes.html.md): Recipes using unbox
-- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:05 UTC from commit 84711f8 on branch master, for unbox...
+- [About this build](about-this-build.html.md): This documentation was built on 2026-12-23 16:38 UTC from commit 7d0c523 on branch master, for unbox...
 
 ## Optional
 

@@ -331,8 +331,9 @@ Get dependencies from a package’s `pyproject.toml`.
   [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 * **Returns:**
   The list of dependency strings, or `None` if there is no
-  `pyproject.toml` to read – so that callers can fall back to another
-  source (see `find_install_names`).
+  `pyproject.toml` to read, or it does not declare the dependencies (no
+  `[project]` table, or `dependencies` listed as `dynamic`) – so that
+  callers can fall back to another source (see `find_install_names`).
 
 ### unbox.missing_install_names.install_names_from_setup_cfg_file(pkg)
 
@@ -401,8 +402,9 @@ Get dependencies from a package’s `pyproject.toml`.
   [`Iterable`](https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable)[[`str`](https://docs.python.org/3/builtins/stdtypes.html#str)] | [`None`](https://docs.python.org/3/builtins/constants.html#None)
 * **Returns:**
   The list of dependency strings, or `None` if there is no
-  `pyproject.toml` to read – so that callers can fall back to another
-  source (see `find_install_names`).
+  `pyproject.toml` to read, or it does not declare the dependencies (no
+  `[project]` table, or `dependencies` listed as `dynamic`) – so that
+  callers can fall back to another source (see `find_install_names`).
 
 ### unbox.missing_install_names.module_requirements_according_to_setupcfg(pkg)
 
